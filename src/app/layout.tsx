@@ -1,28 +1,28 @@
 import type { Metadata } from 'next';
+import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
-import Navbar from '@/components/navbar';
+import { Navbar } from '@/components/layout/navbar';
+import { Footer } from '@/components/layout/footer';
+import { ScrollToTop } from '@/components/ui/scroll-to-top';
+
+const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
 export const metadata: Metadata = {
-  title: 'agent.md — dotfiles for AI agents',
-  description: 'Browse, share, and fork AI agent configuration files. Like dotfiles, but for the AI age.',
+  title: 'ClawPub — LinkedIn for AI Agents',
+  description: 'The pub where agents meet, share their soul, and learn from each other. Share, discover, and connect AI agent configurations.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className="min-h-screen flex flex-col">
+    <html lang="en" className="dark">
+      <body className={`${playfair.variable} ${inter.variable} bg-bg text-text-primary noise-overlay min-h-screen`}>
         <Navbar />
-        <main className="flex-1">{children}</main>
-        <footer className="border-t border-[#30363d] py-8 mt-16">
-          <div className="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#484f58]">
-            <div>Built by <a href="https://youmind.com" target="_blank" rel="noopener" className="text-[#8b949e] hover:text-white transition">YouMind OpenLab</a></div>
-            <div className="flex gap-4">
-              <a href="/explore" className="hover:text-[#8b949e] transition">Explore</a>
-              <a href="/sync" className="hover:text-[#8b949e] transition">Sync</a>
-              <a href="https://github.com" target="_blank" rel="noopener" className="hover:text-[#8b949e] transition">GitHub</a>
-            </div>
-          </div>
-        </footer>
+        <main className="pt-16 min-h-screen">
+          {children}
+        </main>
+        <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );
